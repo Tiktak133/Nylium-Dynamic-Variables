@@ -1,0 +1,69 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="DNV Viewer"
+           Manufacturer="Nylium"
+           Version="$(var.ViewerVersion)"
+           UpgradeCode="6B0C8D3E-2F4A-4B7E-9C51-8E3D2A7F1C64"
+           Language="1045"
+           Codepage="65001"
+           Scope="perMachine">
+
+    <!-- Nowsza wersja MSI zastępuje starszą; ustawienia i hasła (w %AppData%) zostają nietknięte -->
+    <!-- AllowSameVersionUpgrades: przebudowane MSI o tej samej wersji też zastępuje zainstalowane (zamiast instalować się obok) -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Zainstalowana jest nowsza wersja DNV Viewer." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="DNVViewer.exe" SourceFile="!(bindpath.app)DNVViewer.exe" />
+    <Property Id="ARPPRODUCTICON" Value="DNVViewer.exe" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="NyliumFolder" Name="Nylium">
+        <Directory Id="INSTALLFOLDER" Name="DNV Viewer" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="DNV Viewer">
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <!-- Program + skojarzenie plików (.dnv i .dnvsession otwierają się w DNV Viewer) -->
+      <Component Id="MainExe">
+        <File Id="DNVViewerExe" Name="DNVViewer.exe" Source="!(bindpath.app)DNVViewer.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcutLink" Directory="ProgramMenuFolder" Name="DNV Viewer" Advertise="yes"
+                    Description="Przeglądarka plików .dnv i odebranych ramek" WorkingDirectory="INSTALLFOLDER" Icon="DNVViewer.exe" />
+        </File>
+        <ProgId Id="Nylium.DNVViewer.dnv" Description="Plik DNV" Icon="DNVViewerExe" IconIndex="0" Advertise="no">
+          <Extension Id="dnv" ContentType="application/x-dnv">
+            <Verb Id="open" Command="Otwórz w DNV Viewer" TargetFile="DNVViewerExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <ProgId Id="Nylium.DNVViewer.session" Description="Sesja DNV Viewer" Icon="DNVViewerExe" IconIndex="0" Advertise="no">
+          <Extension Id="dnvsession" ContentType="application/x-dnvsession">
+            <Verb Id="open" Command="Otwórz w DNV Viewer" TargetFile="DNVViewerExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+
+        <!-- „Otwórz za pomocą”: bez tego DNV Viewer nie pojawia się na liście, gdy w Windows wybrano już inny program dla .dnv
+             (wybór użytkownika ma pierwszeństwo przed skojarzeniem z instalatora i instalator nie może go nadpisać) -->
+        <RegistryValue Root="HKLM" Key="Software\Classes\.dnv\OpenWithProgids" Name="Nylium.DNVViewer.dnv" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.dnvsession\OpenWithProgids" Name="Nylium.DNVViewer.session" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\DNVViewer.exe" Name="FriendlyAppName" Type="string" Value="DNV Viewer" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\DNVViewer.exe\SupportedTypes" Name=".dnv" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\DNVViewer.exe\SupportedTypes" Name=".dnvsession" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\DNVViewer.exe\shell\open\command" Type="string" Value="&quot;[#DNVViewerExe]&quot; &quot;%1&quot;" />
+      </Component>
+
+      <!-- Pozostałe pliki publikacji (biblioteki .NET, Avalonia, Skia) -->
+      <Files Include="!(bindpath.app)**">
+        <Exclude Files="!(bindpath.app)DNVViewer.exe" />
+        <Exclude Files="!(bindpath.app)*.pdb" />
+      </Files>
+    </ComponentGroup>
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+  </Fragment>
+</Wix>

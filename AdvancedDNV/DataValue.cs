@@ -268,7 +268,7 @@ namespace AdvancedDNV
         /// <summary> Wartość w typie, w jakim ją zapisano, a gdy nic nie zapisano — null </summary>
         public dynamic? Get() => TryGetContent(out var code, out var bytes) ? ValueCodec.Decode(code, bytes) : null;
 
-        private bool TryGetContent(out DNVType code, out ReadOnlySpan<byte> bytes)
+        internal bool TryGetContent(out DNVType code, out ReadOnlySpan<byte> bytes)
         {
             lock (_sync)
             {

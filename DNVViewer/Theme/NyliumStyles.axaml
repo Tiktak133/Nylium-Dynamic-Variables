@@ -1,0 +1,312 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <!-- Tokeny motywu Nylium: powierzchnie (normalna / najechanie, w parach), trzy szarości tekstu, akcenty -->
+            <SolidColorBrush x:Key="NyWindow" Color="#1C2226" />
+            <SolidColorBrush x:Key="NySurface" Color="#252A2E" />
+            <SolidColorBrush x:Key="NySurfaceHover" Color="#2A2F32" />
+            <SolidColorBrush x:Key="NyT" Color="#40404646" />
+            <SolidColorBrush x:Key="NyTHover" Color="#40545758" />
+            <SolidColorBrush x:Key="NyTS" Color="#40545D61" />
+            <SolidColorBrush x:Key="NyTSHover" Color="#40677073" />
+            <SolidColorBrush x:Key="NyFg" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="NyFg2" Color="#C4C4C4" />
+            <SolidColorBrush x:Key="NyFg3" Color="#676767" />
+            <SolidColorBrush x:Key="NyBlue" Color="#5AB7EF" />
+            <SolidColorBrush x:Key="NyBluePressed" Color="#468FBC" />
+            <SolidColorBrush x:Key="NyGreen" Color="#99CD2B" />
+            <SolidColorBrush x:Key="NyOrange" Color="#FF7800" />
+            <SolidColorBrush x:Key="NyPopup" Color="#282C2F" />
+            <SolidColorBrush x:Key="NyDivider" Color="#3B4246" />
+            <SolidColorBrush x:Key="NyOrangeTint" Color="#12FF7800" />
+            <SolidColorBrush x:Key="NyBlueTint" Color="#145AB7EF" />
+            <FontFamily x:Key="NyMono">Cascadia Mono, Cascadia Code, Consolas, Menlo, DejaVu Sans Mono, monospace</FontFamily>
+
+            <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+            <CornerRadius x:Key="OverlayCornerRadius">6</CornerRadius>
+
+            <!-- Przyciski -->
+            <SolidColorBrush x:Key="ButtonBackground" Color="#40404646" />
+            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#40545758" />
+            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#40677073" />
+            <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#40404646" />
+            <SolidColorBrush x:Key="ButtonForeground" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#676767" />
+            <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+            <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+            <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent" />
+
+            <!-- Pola tekstowe -->
+            <SolidColorBrush x:Key="TextControlBackground" Color="#1C2226" />
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1C2226" />
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#1C2226" />
+            <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#1C2226" />
+            <SolidColorBrush x:Key="TextControlBorderBrush" Color="#2E3437" />
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#3B4246" />
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#5AB7EF" />
+            <SolidColorBrush x:Key="TextControlForeground" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#C4C4C4" />
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#C4C4C4" />
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#8A9396" />
+            <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+
+            <!-- Menu kontekstowe, podpowiedzi, listy rozwijane -->
+            <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#282C2F" />
+            <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#3B4246" />
+            <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#40677073" />
+            <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#40545D61" />
+            <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForeground" Color="#C4C4C4" />
+            <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundPointerOver" Color="#C4C4C4" />
+            <SolidColorBrush x:Key="ToolTipBackground" Color="#282C2F" />
+            <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#3B4246" />
+            <SolidColorBrush x:Key="ToolTipForeground" Color="#E4E4E4" />
+            <SolidColorBrush x:Key="ComboBoxBackground" Color="#1C2226" />
+            <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#1C2226" />
+            <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#2E3437" />
+            <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#3B4246" />
+            <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#282C2F" />
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <Style Selector="Window">
+        <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, sans-serif" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+        <Setter Property="Background" Value="{StaticResource NyWindow}" />
+    </Style>
+
+    <!-- Tekst -->
+    <Style Selector="TextBlock.secondary, SelectableTextBlock.secondary"><Setter Property="Foreground" Value="{StaticResource NyFg2}" /></Style>
+    <Style Selector="TextBlock.dim"><Setter Property="Foreground" Value="{StaticResource NyFg3}" /></Style>
+    <Style Selector="TextBlock.small, SelectableTextBlock.small"><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="TextBlock.mono">
+        <Setter Property="FontFamily" Value="{StaticResource NyMono}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="SelectableTextBlock.mono">
+        <Setter Property="FontFamily" Value="{StaticResource NyMono}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBox.mono">
+        <Setter Property="FontFamily" Value="{StaticResource NyMono}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.h1"><Setter Property="FontSize" Value="20" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TextBlock.h2, SelectableTextBlock.h2"><Setter Property="FontSize" Value="16" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TextBlock.h3"><Setter Property="FontSize" Value="14" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TextBlock.section">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg2}" />
+    </Style>
+    <Style Selector="TextBlock.orange"><Setter Property="Foreground" Value="{StaticResource NyOrange}" /></Style>
+    <Style Selector="TextBlock.blue"><Setter Property="Foreground" Value="{StaticResource NyBlue}" /></Style>
+    <Style Selector="TextBlock.green"><Setter Property="Foreground" Value="{StaticResource NyGreen}" /></Style>
+
+    <!-- Przyciski -->
+    <Style Selector="Button">
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.sm">
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Padding" Value="10,2" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{StaticResource NyBlue}" />
+        <Setter Property="Foreground" Value="#0F1417" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyBlue}" />
+        <Setter Property="Foreground" Value="#0F1417" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyBluePressed}" />
+        <Setter Property="Foreground" Value="#0F1417" />
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyT}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg3}" />
+    </Style>
+    <Style Selector="Button.quiet">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.quiet:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyT}" />
+    </Style>
+    <Style Selector="Button.danger">
+        <Setter Property="Foreground" Value="{StaticResource NyOrange}" />
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{StaticResource NyOrange}" />
+    </Style>
+    <Style Selector="Button.link">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyBlue}" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="MinHeight" Value="20" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyTHover}" />
+        <Setter Property="Foreground" Value="{StaticResource NyBlue}" />
+    </Style>
+
+    <!-- Przyciski zakładek w pasku tytułu -->
+    <Style Selector="Button.tab">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg2}" />
+        <Setter Property="Padding" Value="10,0,4,0" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="CornerRadius" Value="8,8,0,0" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="Button.tab:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyT}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+    </Style>
+    <Style Selector="Button.tab.active">
+        <Setter Property="Background" Value="{StaticResource NySurface}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+    </Style>
+    <Style Selector="Button.tab.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NySurface}" />
+    </Style>
+    <Style Selector="Button.tabx, Button.icon">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg2}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.icon">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+    </Style>
+    <Style Selector="Button.tabx:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyTHover}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+    </Style>
+
+    <!-- Przyciski okna (minimalizuj, maksymalizuj, zamknij) w pasku tytułu -->
+    <Style Selector="Button.caption">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.caption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyTHover}" />
+    </Style>
+    <Style Selector="Button.caption.close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#C42B1C" />
+    </Style>
+
+    <Style Selector="Button.tabmain">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg2}" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="8,0,6,0" />
+        <Setter Property="CornerRadius" Value="8,8,0,0" />
+    </Style>
+    <Style Selector="Button.tabmain:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.tabmain:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+    </Style>
+
+    <!-- Segmentowy wybór (zakładki inspektora) -->
+    <Style Selector="ToggleButton.seg">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg2}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="CornerRadius" Value="4,4,0,0" />
+        <Setter Property="BorderThickness" Value="0,0,0,2" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton.seg:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyT}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton.seg:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NyBlue}" />
+    </Style>
+    <Style Selector="ToggleButton.chip">
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="Background" Value="{StaticResource NyT}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg2}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyTS}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+        <Setter Property="BorderBrush" Value="#545D61" />
+    </Style>
+    <Style Selector="ToggleButton.chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource NyTHover}" />
+        <Setter Property="Foreground" Value="{StaticResource NyFg}" />
+    </Style>
+
+    <!-- Listy rozwijane (kreator warunków): wysokość jak pola tekstowe -->
+    <Style Selector="ComboBox">
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Padding" Value="10,3,0,3" />
+    </Style>
+
+    <!-- Pola -->
+    <Style Selector="TextBox">
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.error /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{StaticResource NyOrange}" />
+    </Style>
+
+    <!-- Karta z zawartością (sekcje inspektora) -->
+    <Style Selector="Border.code">
+        <Setter Property="Background" Value="{StaticResource NyWindow}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="10,8" />
+    </Style>
+    <Style Selector="Border.note">
+        <Setter Property="Background" Value="{StaticResource NyWindow}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="10,8" />
+    </Style>
+
+    <!-- Pasek przewijania: cienki, w kolorze tokenów -->
+    <Style Selector="ScrollBar">
+        <Setter Property="AllowAutoHide" Value="False" />
+    </Style>
+    <Style Selector="ScrollBar:vertical">
+        <Setter Property="Width" Value="10" />
+        <Setter Property="MinWidth" Value="10" />
+    </Style>
+    <Style Selector="ScrollBar /template/ Thumb">
+        <Setter Property="Background" Value="#545D61" />
+    </Style>
+</Styles>

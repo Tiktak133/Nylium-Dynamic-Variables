@@ -28,6 +28,8 @@
   <ItemGroup>
     <!-- Testy ustawiają czasy (życie klucza, odstęp kopii .bak, ponowienie autozapisu) bez czekania minutami -->
     <InternalsVisibleTo Include="AdvancedDNV.Tests" />
+    <!-- Podgląd plików i ramek: surowe bajty wartości, kody typów, metadane, protokół odbierania ramek -->
+    <InternalsVisibleTo Include="DNVViewer" />
   </ItemGroup>
 
 </Project>
