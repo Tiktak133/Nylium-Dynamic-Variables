@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DNVViewer.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <!-- Kolory motywu Nylium (ten sam zestaw co launcher) -->
+                <ColorPaletteResources x:Key="Dark"
+                    Accent="#5AB7EF"
+                    AltHigh="#1C2226" AltLow="#1C2226" AltMedium="#1C2226" AltMediumHigh="#1C2226" AltMediumLow="#1C2226"
+                    BaseHigh="#E4E4E4" BaseMediumHigh="#D4D4D4" BaseMedium="#C4C4C4" BaseMediumLow="#8A9396" BaseLow="#3B4246"
+                    ChromeAltLow="#C4C4C4" ChromeBlackHigh="#000000" ChromeBlackLow="#C4C4C4" ChromeBlackMedium="#000000" ChromeBlackMediumLow="#000000"
+                    ChromeDisabledHigh="#3B4246" ChromeDisabledLow="#676767" ChromeGray="#8A9396"
+                    ChromeHigh="#3B4246" ChromeLow="#282C2F" ChromeMedium="#2A2F32" ChromeMediumLow="#252A2E" ChromeWhite="#FFFFFF"
+                    ListLow="#2A2F32" ListMedium="#353B3F"
+                    RegionColor="#1C2226" ErrorText="#FF7800" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <StyleInclude Source="avares://DNVViewer/Theme/NyliumStyles.axaml" />
+    </Application.Styles>
+</Application>

@@ -1,0 +1,23 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!--
+    Instalator DNV Viewer (WiX 5 — buduje się zwykłym `dotnet build`, bez instalowania WiX w systemie).
+    Przed zbudowaniem MSI publikuje program (Release, win-x64, zależny od zainstalowanego .NET 10).
+  -->
+  <PropertyGroup>
+    <OutputName>DNVViewer-Setup</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <ViewerPublishDir>$(MSBuildProjectDirectory)\obj\publish\</ViewerPublishDir>
+    <DefineConstants>ViewerVersion=1.0.2</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <BindPath Include="$(ViewerPublishDir)" BindName="app" />
+  </ItemGroup>
+
+  <Target Name="PublishViewer" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(ViewerPublishDir)" />
+    <MSBuild Projects="..\DNVViewer\DNVViewer.csproj" Targets="Restore" Properties="RuntimeIdentifier=win-x64" />
+    <MSBuild Projects="..\DNVViewer\DNVViewer.csproj" Targets="Publish"
+             Properties="Configuration=Release;RuntimeIdentifier=win-x64;SelfContained=false;PublishDir=$(ViewerPublishDir);DebugType=none" />
+  </Target>
+</Project>

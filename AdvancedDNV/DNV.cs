@@ -36,6 +36,12 @@ namespace AdvancedDNV
         internal int      AutoSaveRetryMs { get; set; } = DNVProperties.AutoSaveRetryMs;
 
         public iMeta Meta { get; }
+
+        /// <summary> Surowy kontener metadanych (dla DNV Viewer) — null, gdy plik nie jest otwarty </summary>
+        internal Container? MetadataContainer => _metadata;
+
+        /// <summary> Ścieżka pliku podana w konstruktorze </summary>
+        internal string FilePath => _filePath;
         public bool isOpened { get; private set; }
 
         /// <param name="AutoSaveDelayMs">Zapis po tylu ms bez kolejnych zmian; 0 lub mniej wyłącza autozapis</param>

@@ -1,5 +1,4 @@
 ﻿using System.Buffers.Binary;
-using System.Text;
 
 namespace AdvancedDNV
 {
@@ -46,7 +45,9 @@ namespace AdvancedDNV
             _conMain  = Container.Parse(recoveryData, HeaderLength + metaLength, (int)mainLength, "Main");
         }
 
-        public DNVFrame(string recoveryDataString) : this(Encoding.UTF8.GetBytes(recoveryDataString)) { }
+        /// <summary> Odtwarza ramkę z tekstu zwróconego przez <see cref="SendToString"/> (Base64) </summary>
+        /// <exception cref="FormatException">Tekst nie jest poprawnym Base64 albo ramka jest uszkodzona</exception>
+        public DNVFrame(string recoveryDataString) : this(Convert.FromBase64String(recoveryDataString)) { }
 
         public byte[] SendToByte()
         {
@@ -73,7 +74,11 @@ namespace AdvancedDNV
             return result;
         }
 
-        public string SendToString() => Encoding.UTF8.GetString(SendToByte());
+        /// <summary>
+        /// Ramka jako tekst Base64 (np. do JSON, URL po zakodowaniu, schowka). Wcześniej było tu UTF-8, które psuło
+        /// każdą ramkę (bajty po XOR nie są poprawnym UTF-8) — odczyt zawsze kończył się FormatException.
+        /// </summary>
+        public string SendToString() => Convert.ToBase64String(SendToByte());
 
         /// <summary> Główny kontener z danymi ramki </summary>
         public Container main => _conMain;

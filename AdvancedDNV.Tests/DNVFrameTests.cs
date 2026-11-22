@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Text.Json;
 using Xunit;
 using Xunit.Abstractions;
@@ -28,6 +29,31 @@ namespace AdvancedDNV.Tests
             Assert.Equal("hello",frame2.main.Value("str").Get<string>());
             Assert.Equal(guid,   frame2.main.Value("guid").Get<Guid>());
             Assert.Equal(3.14,   frame2.main.Value("double").Get<double>(), 10);
+        }
+
+        [Fact]
+        public void DNVFrame_StringRoundtrip_PreservesValues()
+        {
+            var frame = new DNVFrame();
+            frame.main.Value("nick").Set("zażółć gęślą jaźń");
+            frame.main["sub"].Value("n").Set(300000);
+            frame.main.Value("bytes").Set(Enumerable.Range(0, 256).Select(i => (byte)i).ToArray());
+
+            string text = frame.SendToString();
+            Assert.Equal(frame.SendToByte(), Convert.FromBase64String(text));
+
+            var frame2 = new DNVFrame(text);
+            Assert.Equal("zażółć gęślą jaźń", frame2.main.Value("nick").Get<string>());
+            Assert.Equal(300000,               frame2.main["sub"].Value("n").Get<int>());
+            Assert.Equal(256,                  frame2.main.Value("bytes").Get<byte[]>()!.Length);
+            Assert.Equal(255,                  frame2.main.Value("bytes").Get<byte[]>()![255]);
+        }
+
+        [Fact]
+        public void DNVFrame_FromInvalidString_ThrowsFormatException()
+        {
+            Assert.Throws<FormatException>(() => new DNVFrame("to nie jest ramka"));
+            Assert.Throws<FormatException>(() => new DNVFrame(Convert.ToBase64String(new byte[] { 1, 2, 3 })));
         }
 
         [Fact]
